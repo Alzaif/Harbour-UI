@@ -1,0 +1,58 @@
+[
+  {
+    "id": "chat",
+    "name": "Chat",
+    "url": "https://chat.harbour.local:8443",
+    "description": "Private group chat for family and friends",
+    "category": "Social",
+    "requiredScopes": ["app:chat"]
+  },
+  {
+    "id": "gym",
+    "name": "Gym",
+    "url": "https://gym.harbour.local:8443",
+    "description": "Track lifts, routines, and progression",
+    "category": "Health",
+    "requiredScopes": ["app:gym"]
+  },
+  {
+    "id": "docs",
+    "name": "Docs",
+    "url": "https://docs.harbour.local:8443",
+    "description": "Light word processor with PDF and DOCX export",
+    "category": "Productivity",
+    "requiredScopes": ["app:docs"]
+  },
+  {
+    "id": "notes",
+    "name": "Notes",
+    "url": "https://notes.harbour.local:8443",
+    "description": "Family notes",
+    "category": "Knowledge",
+    "requiredScopes": ["app:notes"]
+  },
+  {
+    "id": "tasks",
+    "name": "Tasks",
+    "url": "https://tasks.harbour.local:8443",
+    "description": "Shared tasks",
+    "category": "Productivity",
+    "requiredScopes": ["app:tasks"]
+  },
+  {
+    "id": "recipes",
+    "name": "Recipes",
+    "url": "https://recipes.harbour.local:8443",
+    "description": "Recipes that have been collected and created over the years.",
+    "category": "Home",
+    "requiredScopes": ["app:recipes"]
+  },
+  {
+    "id": "warehouse",
+    "name": "Warehouse",
+    "url": "https://warehouse.harbour.local:8443",
+    "description": "Shared photos, videos, documents, and music for your household.",
+    "category": "Home",
+    "requiredScopes": ["app:warehouse"]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "docs",
+    "name": "Docs",
+    "url": "https://docs.harbour.local",
+    "description": "Light word processor with PDF and DOCX export",
+    "category": "Productivity",
+    "requiredScopes": ["app:docs"]
+  },
+  {
+    "id": "notes",
+    "name": "Notes",
+    "url": "https://notes.harbour.local",
+    "description": "Family notes",
+    "category": "Knowledge",
+    "requiredScopes": ["app:notes"]
+  },
+  {
+    "id": "tasks",
+    "name": "Tasks",
+    "url": "https://tasks.harbour.local",
+    "description": "Shared tasks",
+    "category": "Productivity",
+    "requiredScopes": ["app:tasks"]
+  },
+  {
+    "id": "recipes",
+    "name": "Recipes",
+    "url": "https://recipes.harbour.local",
+    "description": "Recipes that have been collected and created over the years.",
+    "category": "Home",
+    "requiredScopes": ["app:recipes"]
+  }
+]

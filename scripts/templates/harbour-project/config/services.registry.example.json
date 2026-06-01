@@ -1,0 +1,16 @@
+[
+  {
+    "id": "notes",
+    "name": "Notes",
+    "url": "https://notes.harbour.local",
+    "description": "Family notes",
+    "requiredScopes": []
+  },
+  {
+    "id": "tasks",
+    "name": "Tasks",
+    "url": "https://tasks.harbour.local",
+    "description": "Shared tasks",
+    "requiredScopes": []
+  }
+]
