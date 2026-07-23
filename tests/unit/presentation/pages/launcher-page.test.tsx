@@ -83,22 +83,56 @@ function renderLauncher(dependencies: HarbourDependencies) {
 }
 
 describe('LauncherPage', () => {
-  it('shows sidebar apps and overview dashboard with metrics', async () => {
+  it('defaults to channel grid without a sidebar', async () => {
     renderLauncher(baseDependencies());
 
     expect(screen.getByRole('status')).toHaveTextContent(/loading harbour/i);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /^overview$/i })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: /applications/i })).toBeInTheDocument();
     });
 
-    expect(screen.getByRole('complementary', { name: /applications/i })).toBeInTheDocument();
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /harbour/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /open notes/i })).toBeInTheDocument();
-    expect(screen.getByText(/running containers/i)).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: /storage usage/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open overview/i })).toBeInTheDocument();
+    expect(screen.queryByText(/running containers/i)).not.toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByTitle('Online')).toBeInTheDocument();
+    });
+  });
+
+  it('opens overview from the channel menu footer orb', async () => {
+    renderLauncher(baseDependencies());
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /open overview/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /open overview/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /^overview$/i })).toBeInTheDocument();
+    });
+    expect(screen.getByText(/running containers/i)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /storage usage/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open channels/i })).toBeInTheDocument();
+  });
+
+  it('returns to channels from overview footer', async () => {
+    renderLauncher(baseDependencies());
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /open overview/i })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /open overview/i }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /open channels/i })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /open channels/i }));
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /open notes/i })).toBeInTheDocument();
     });
   });
 

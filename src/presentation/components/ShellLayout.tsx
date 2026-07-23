@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 export interface ShellLayoutProps {
   readonly children: ReactNode;
-  readonly sidebar: ReactNode;
   readonly displayName: string | null;
   readonly email: string | null;
   readonly sessionStatus: 'loading' | 'ready' | 'error';
@@ -11,6 +10,12 @@ export interface ShellLayoutProps {
   readonly onSignIn?: () => void;
   readonly onSignOut?: () => void;
   readonly signOutPending?: boolean;
+  /** Extra class on the root shell (e.g. channel-menu layout tweaks). */
+  readonly className?: string;
+  readonly homeUrl?: string;
+  readonly searchQuery?: string;
+  readonly onSearchChange?: (query: string) => void;
+  readonly searchDisabled?: boolean;
 }
 
 function formatClock(date: Date): string {
@@ -23,7 +28,6 @@ function formatClock(date: Date): string {
 
 export function ShellLayout({
   children,
-  sidebar,
   displayName,
   email,
   sessionStatus,
@@ -32,6 +36,11 @@ export function ShellLayout({
   onSignIn,
   onSignOut,
   signOutPending = false,
+  className,
+  homeUrl,
+  searchQuery,
+  onSearchChange,
+  searchDisabled = false,
 }: ShellLayoutProps) {
   const [clock, setClock] = useState(() => formatClock(new Date()));
 
@@ -43,11 +52,31 @@ export function ShellLayout({
   }, []);
 
   return (
-    <div className="shell shell--saas">
-      {sidebar}
+    <div className={['shell', 'shell--saas', className].filter(Boolean).join(' ')}>
       <div className="shell__workspace">
         <header className="shell__topbar">
-          <div className="shell__topbar-spacer" aria-hidden />
+          <div className="shell__topbar-start">
+            {homeUrl ? (
+              <a href={homeUrl} className="shell__brand shell__brand--top">
+                <span className="shell__brand-mark" aria-hidden />
+                Harbour
+              </a>
+            ) : null}
+            {onSearchChange != null && searchQuery != null ? (
+              <label className="shell__topbar-search">
+                <span className="shell__search-label">Filter apps</span>
+                <input
+                  type="search"
+                  className="shell__topbar-search-input"
+                  placeholder="Search apps…"
+                  value={searchQuery}
+                  onChange={(e) => onSearchChange(e.target.value)}
+                  aria-label="Filter apps"
+                  disabled={searchDisabled}
+                />
+              </label>
+            ) : null}
+          </div>
           <div className="shell__topbar-actions">
             <button
               type="button"

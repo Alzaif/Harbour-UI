@@ -6,7 +6,8 @@ import type {
 const DEFAULT_TIMEOUT_MS = 5_000;
 
 function healthUrlFor(serviceUrl: string): string {
-  return new URL('/health', serviceUrl).href;
+  const base = serviceUrl.endsWith('/') ? serviceUrl : `${serviceUrl}/`;
+  return new URL('health', base).href;
 }
 
 async function fetchWithTimeout(
@@ -40,7 +41,7 @@ async function probeReachableOpaque(
 }
 
 /**
- * Probes `GET {serviceOrigin}/health`.
+ * Probes `GET {serviceUrl}/health` (path-prefixed when apps share the shell host).
  *
  * Satellite hosts sit behind Traefik ForwardAuth, so unauthenticated probes often
  * receive 401/403 even when the container is healthy. We send session cookies first

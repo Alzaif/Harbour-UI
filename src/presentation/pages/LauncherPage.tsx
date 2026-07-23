@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { AppSidebar } from '../components/AppSidebar';
+import { AppWidgetDashboard } from '../components/AppWidgetDashboard';
+import { ChannelMenuFooter } from '../components/ChannelMenuFooter';
 import { ErrorState } from '../components/ErrorState';
 import { LoadingState } from '../components/LoadingState';
 import { PlatformDashboard } from '../components/PlatformDashboard';
@@ -7,6 +8,8 @@ import { ShellLayout, type ShellLayoutProps } from '../components/ShellLayout';
 import { usePlatformMetrics } from '../hooks/usePlatformMetrics';
 import { useServiceHealth } from '../hooks/useServiceHealth';
 import { useServiceLauncher } from '../hooks/useServiceLauncher';
+
+export type LauncherView = 'channels' | 'overview';
 
 export interface LauncherPageProps
   extends Pick<
@@ -60,6 +63,7 @@ export function LauncherPage({
     reload: reloadMetrics,
   } = usePlatformMetrics(services, healthById);
   const [launchingId, setLaunchingId] = useState<string | null>(null);
+  const [activeView, setActiveView] = useState<LauncherView>('channels');
 
   const filteredServices = useMemo(
     () => services.filter((s) => matchesSearch(s, searchQuery)),
@@ -85,21 +89,21 @@ export function LauncherPage({
 
   const isLaunching = status === 'launching';
 
-  const sidebar = (
-    <AppSidebar
-      homeUrl={homeUrl}
-      services={filteredServices}
-      healthById={healthById}
-      searchQuery={searchQuery}
-      onSearchChange={onSearchChange}
-      disabled={isLaunching}
-      launchingId={launchingId}
-      onLaunch={(id) => void handleLaunch(id)}
-    />
-  );
-
   let main: ReactNode;
-  if (metricsStatus === 'loading' && !snapshot) {
+  if (activeView === 'channels') {
+    main =
+      filteredServices.length === 0 ? (
+        <p className="dashboard__empty">No apps match your search.</p>
+      ) : (
+        <AppWidgetDashboard
+          services={filteredServices}
+          healthById={healthById}
+          disabled={isLaunching}
+          launchingId={launchingId}
+          onLaunch={(id) => void handleLaunch(id)}
+        />
+      );
+  } else if (metricsStatus === 'loading' && !snapshot) {
     main = <LoadingState message="Loading stack metrics…" />;
   } else if (metricsStatus === 'error' && metricsError && !snapshot) {
     main = <ErrorState message={metricsError} onRetry={reloadMetrics} />;
@@ -116,10 +120,26 @@ export function LauncherPage({
   }
 
   return (
-    <ShellLayout sidebar={sidebar} {...shellProps}>
-      <div className="launcher" aria-busy={isLaunching}>
+    <ShellLayout
+      {...shellProps}
+      homeUrl={homeUrl}
+      searchQuery={searchQuery}
+      onSearchChange={onSearchChange}
+      searchDisabled={activeView !== 'channels'}
+      className="shell--channel-menu"
+    >
+      <div
+        className={`launcher${activeView === 'channels' ? ' launcher--channels' : ' launcher--overview'}`}
+        aria-busy={isLaunching}
+      >
         {error ? <ErrorState message={error} /> : null}
         {main}
+        <ChannelMenuFooter
+          activeView={activeView}
+          onOpenChannels={() => setActiveView('channels')}
+          onOpenOverview={() => setActiveView('overview')}
+          onOpenTheme={shellProps.onOpenTheme}
+        />
       </div>
     </ShellLayout>
   );

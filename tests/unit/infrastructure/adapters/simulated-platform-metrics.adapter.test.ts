@@ -7,7 +7,7 @@ describe('SimulatedPlatformMetricsAdapter', () => {
     const snapshot = await adapter.getSnapshot({
       services: [
         { id: 'notes', name: 'Notes', reachability: 'online' },
-        { id: 'chat', name: 'Chat', reachability: 'offline' },
+        { id: 'board', name: 'Board', reachability: 'offline' },
       ],
     });
 
@@ -15,7 +15,7 @@ describe('SimulatedPlatformMetricsAdapter', () => {
     expect(snapshot.storage.volumes.length).toBeGreaterThan(0);
     expect(snapshot.utilizationHistory.length).toBe(12);
     expect(snapshot.runningContainers).toBe(1);
-    expect(snapshot.services.find((s) => s.serviceId === 'chat')?.status).toBe(
+    expect(snapshot.services.find((s) => s.serviceId === 'board')?.status).toBe(
       'unhealthy',
     );
   });

@@ -40,14 +40,16 @@ export function CategoryWidget({
             {category}
           </h2>
         </button>
-        <span className="category-panel__count">
-          {services.length}
-        </span>
+        <span className="category-panel__count">{services.length}</span>
       </header>
       {!collapsed ? (
         <ul className="category-panel__grid" id={`${headingId}-grid`}>
-          {services.map((service) => (
-            <li key={service.id}>
+          {services.map((service, index) => (
+            <li
+              key={service.id}
+              className="category-panel__cell"
+              style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+            >
               <AppWidget
                 service={service}
                 health={healthById[service.id] ?? 'checking'}

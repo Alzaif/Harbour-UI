@@ -1,0 +1,5 @@
+---
+alwaysApply: true
+---
+
+Use the docs-maintainer subagent to review recent changes and update documentation.

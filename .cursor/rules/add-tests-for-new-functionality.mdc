@@ -1,0 +1,56 @@
+---
+description: Add tests when implementing new behaviour in domain, application, contracts, or adapters
+alwaysApply: true
+---
+
+# Tests for new functionality
+
+When you add or change **behaviour** (not docs-only or pure refactors), add or update tests in the **same change** before finishing.
+
+## Layer → test location
+
+| Code changed | Test tier | Path pattern |
+|--------------|-----------|--------------|
+| `src/domain/` — entities, value objects, domain rules | Unit | `tests/unit/domain/...` |
+| `src/application/` — use cases, orchestration | Unit | `tests/unit/application/...` |
+| `src/contracts/` — events, API shapes, schemas | Contract | `tests/contract/...` |
+| `src/infrastructure/` — adapters (HTTP, OIDC, bus, registry) | Integration | `tests/integration/...` |
+| `src/presentation/` — UI wired to use cases | Unit (hooks/view models) or integration as appropriate | `tests/unit/presentation/...` |
+
+Mirror `src/` folder names under each tier (see `tests/README.md`).
+
+## What to cover
+
+- **Happy path** and at least one **meaningful failure** (invalid input, port error, empty state).
+- **Use cases**: mock outbound ports; assert orchestration and returned errors, not framework details.
+- **Domain**: pure logic only; no I/O or React.
+- **Contracts**: assert serialized shape matches schema; breaking changes need explicit contract test updates.
+- **Adapters**: exercise the port implementation with test doubles or fakes for external systems.
+
+## What to skip
+
+- Trivial getters, one-line pass-throughs, or re-exports with no logic.
+- Tests that only assert mocks were called with no behaviour claim.
+- Snapshot-only UI tests unless reviewing visual output is the goal.
+
+## Workflow
+
+1. Identify which layer(s) the feature touches.
+2. Add or extend tests in the matching tier(s) **before** marking the task complete.
+3. If a test runner is configured, run the relevant test command and fix failures.
+4. If no runner exists yet, still add test files following the layout above so they are ready when tooling lands.
+
+## Examples
+
+```
+src/application/use-cases/launch-service.ts
+  → tests/unit/application/use-cases/launch-service.test.ts
+
+src/contracts/events/service-launched.ts
+  → tests/contract/events/service-launched.test.ts
+
+src/infrastructure/adapters/http-service-registry.ts
+  → tests/integration/adapters/http-service-registry.test.ts
+```
+
+Do not defer tests to a follow-up unless the user explicitly asks for implementation-only work.

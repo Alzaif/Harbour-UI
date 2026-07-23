@@ -11,8 +11,8 @@ Repo-specific design material for **harbour-platform-ui**: how this codebase is 
 
 ## Suggested topics for this repo
 
-- Shell layout and navigation UX contract  
-- Service launcher flow (redirect, not iframe)  
+- Shell layout and navigation UX contract (Channels home vs Overview; sidebar search)  
+- Service launcher / channel grid flow (redirect, not iframe) — see [shell-service-launcher.md](./shell-service-launcher.md)  
 - Auth state in the UI vs gateway  
 - Composition root / port wiring in `src/bootstrap/`
 

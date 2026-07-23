@@ -1,6 +1,6 @@
 # Harbour Platform UI
 
-Common shell for the Harbour platform — dashboard, navigation, and service launcher. Independent services integrate via explicit contracts, VPN/local networking, and the central gateway.
+Common shell for the Harbour platform. Default home is a **Wii-style channel grid** (no left sidebar): rounded app panels, top-bar brand/search, and a footer clock with Theme / Overview orbs. Overview is a secondary metrics view. Independent services integrate via explicit contracts, VPN/local networking, and the central gateway.
 
 ## Architecture
 
@@ -121,4 +121,4 @@ Each entry uses:
 
 ## Status
 
-**Frontend Phase 2:** Vite + React shell with service launcher, Portcullis session integration, and stub fallback via `VITE_OIDC_USE_STUB`. Docker image via `Dockerfile` + [harbour-infra](../harbour-infra). See [docs/design/shell-service-launcher.md](docs/design/shell-service-launcher.md).
+**Frontend Phase 2:** Vite + React shell with channel-grid home (Channels default; Overview for metrics), Portcullis session integration, and stub fallback via `VITE_OIDC_USE_STUB`. Docker image via `Dockerfile` + [harbour-infra](../harbour-infra). See [docs/design/shell-service-launcher.md](docs/design/shell-service-launcher.md).

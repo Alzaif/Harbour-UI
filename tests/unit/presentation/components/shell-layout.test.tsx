@@ -3,8 +3,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { ShellLayout } from '@/presentation/components/ShellLayout';
 
 const layoutProps = {
-  sidebar: <nav aria-label="Test sidebar">Sidebar</nav>,
   onOpenTheme: vi.fn(),
+  homeUrl: 'http://localhost:5173',
+  searchQuery: '',
+  onSearchChange: vi.fn(),
 };
 
 describe('ShellLayout', () => {
@@ -22,7 +24,8 @@ describe('ShellLayout', () => {
       </ShellLayout>,
     );
 
-    expect(screen.getByRole('navigation', { name: /test sidebar/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /harbour/i })).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: /filter apps/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
     expect(screen.getByText('Content')).toBeInTheDocument();
   });

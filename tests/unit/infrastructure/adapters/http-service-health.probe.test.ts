@@ -13,11 +13,11 @@ describe('HttpServiceHealthProbe', () => {
     );
 
     const probe = new HttpServiceHealthProbe();
-    await expect(probe.checkHealth('https://notes.harbour.local:8443')).resolves.toBe(
+    await expect(probe.checkHealth('https://harbour.local:8443/notes')).resolves.toBe(
       'online',
     );
     expect(fetch).toHaveBeenCalledWith(
-      'https://notes.harbour.local:8443/health',
+      'https://harbour.local:8443/notes/health',
       expect.objectContaining({ method: 'GET', credentials: 'include' }),
     );
   });
@@ -31,7 +31,7 @@ describe('HttpServiceHealthProbe', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const probe = new HttpServiceHealthProbe();
-    await expect(probe.checkHealth('https://notes.harbour.local')).resolves.toBe('online');
+    await expect(probe.checkHealth('https://harbour.local/notes')).resolves.toBe('online');
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[2]?.[1]).toMatchObject({ mode: 'no-cors' });
   });
@@ -52,7 +52,7 @@ describe('HttpServiceHealthProbe', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const probe = new HttpServiceHealthProbe();
-    await expect(probe.checkHealth('https://notes.harbour.local')).resolves.toBe('online');
+    await expect(probe.checkHealth('https://harbour.local/notes')).resolves.toBe('online');
     expect(fetchMock.mock.calls[2]?.[1]).toMatchObject({ mode: 'no-cors' });
   });
 });

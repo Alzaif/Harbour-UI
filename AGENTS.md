@@ -11,12 +11,12 @@ This document guides AI agents and contributors working on **Harbour** projects.
 
 Harbour is a self-hosted personal/family platform that:
 
-- Provides a **single UI shell** (dashboard, navigation, identity context)
+- Provides a **single UI shell** (Wii-style channel grid home, Channels/Overview nav, identity context)
 - Enforces **central SSO** and routing via a gateway
 - Connects to **independent services** over VPN and local networks
 - Favours **explicit integration** over magic discovery (especially in early phases)
 
-This repository (`harbour-platform-ui`) is the **platform shell** — light on backend, focused on presentation and orchestration. Business data and heavy logic live in separate service repos.
+This repository (`harbour-platform-ui`) is the **platform shell** — light on backend, focused on presentation and orchestration. Default home is the rounded **channel grid** (`AppWidgetDashboard`); the sidebar is Channels + Overview (search filters channels), not a per-app list. Overview shows stack metrics as a secondary view. Business data and heavy logic live in separate service repos.
 
 ## Architectural Principles
 
@@ -93,7 +93,7 @@ Use events for notifications and side effects, not for synchronous request/respo
 | New API client, bus, or OIDC adapter | `src/infrastructure/adapters/` |
 | New screen or component | `src/presentation/` |
 | Stable event/API shape for other services | `src/contracts/` |
-| Register a satellite app in the launcher | Application use case + `config/services.registry.json` (when introduced) |
+| Register a satellite app on the channel grid | Application use case + `config/services.registry.json` (when introduced) |
 | Significant cross-service or contract decision | `docs/heps/hep-NNNN-*.md` (see `docs/heps/hep-template.md`) |
 | Repo-specific flow or architecture diagram | `docs/design/*.md` (embed Mermaid or link assets; no orphan diagrams) |
 
@@ -142,8 +142,8 @@ Add plugin manifests under `plugins/` only for local/dev extensions; production 
 | Phase | This repo focus |
 |-------|-----------------|
 | 0–1 | Minimal; gateway/auth live in infra repos |
-| 2 | Shell layout, auth-aware state, hardcoded service registry |
-| 3 | Launcher redirect to first real service |
+| 2 | Shell layout (channel grid home + Overview), auth-aware state, hardcoded service registry |
+| 3 | Channel launch redirect to first real service |
 | 4 | Health/version contracts, structured logging in any shell BFF |
 | 5 | Event bus and registry evolution |
 

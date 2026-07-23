@@ -23,7 +23,7 @@ export function AppWidget({
   return (
     <button
       type="button"
-      className="app-tile"
+      className={`app-tile${launching ? ' app-tile--launching' : ''}`}
       onClick={() => onLaunch(service.id)}
       disabled={busy}
       aria-label={`Open ${service.name}`}
@@ -35,8 +35,10 @@ export function AppWidget({
         className="app-tile__status"
         decorative
       />
-      <ServiceIcon service={service} />
       <span className="app-tile__name">{service.name}</span>
+      <span className="app-tile__icon">
+        <ServiceIcon service={service} />
+      </span>
       {launching ? <span className="app-tile__busy">Opening…</span> : null}
     </button>
   );

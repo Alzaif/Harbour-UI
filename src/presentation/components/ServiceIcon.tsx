@@ -31,7 +31,7 @@ const ICONS: Record<string, () => React.ReactElement> = {
       <path d="M17 15l2 2 4-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   ),
-  chat: () => (
+  board: () => (
     <svg viewBox="0 0 24 24" aria-hidden>
       <path
         d="M4 5h16v10H7l-3 3V5zm2 2v6.17L8.17 11H18V7H6z"

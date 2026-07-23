@@ -1,58 +1,82 @@
 [
   {
-    "id": "chat",
-    "name": "Chat",
-    "url": "https://chat.harbour.local:8443",
-    "description": "Private group chat for family and friends",
+    "id": "board",
+    "name": "Board",
+    "url": "https://harbour.tail792ed9.ts.net:8443/board",
+    "description": "Direct messages, groups, and household board",
     "category": "Social",
-    "requiredScopes": ["app:chat"]
+    "requiredScopes": [
+      "app:board"
+    ]
   },
   {
     "id": "gym",
     "name": "Gym",
-    "url": "https://gym.harbour.local:8443",
+    "url": "https://harbour.tail792ed9.ts.net:8443/gym",
     "description": "Track lifts, routines, and progression",
     "category": "Health",
-    "requiredScopes": ["app:gym"]
+    "requiredScopes": [
+      "app:gym"
+    ]
   },
   {
     "id": "docs",
     "name": "Docs",
-    "url": "https://docs.harbour.local:8443",
+    "url": "https://harbour.tail792ed9.ts.net:8443/docs",
     "description": "Light word processor with PDF and DOCX export",
     "category": "Productivity",
-    "requiredScopes": ["app:docs"]
+    "requiredScopes": [
+      "app:docs"
+    ]
   },
   {
     "id": "notes",
     "name": "Notes",
-    "url": "https://notes.harbour.local:8443",
+    "url": "https://harbour.tail792ed9.ts.net:8443/notes",
     "description": "Family notes",
     "category": "Knowledge",
-    "requiredScopes": ["app:notes"]
+    "requiredScopes": [
+      "app:notes"
+    ]
   },
   {
     "id": "tasks",
     "name": "Tasks",
-    "url": "https://tasks.harbour.local:8443",
+    "url": "https://harbour.tail792ed9.ts.net:8443/tasks",
     "description": "Shared tasks",
     "category": "Productivity",
-    "requiredScopes": ["app:tasks"]
+    "requiredScopes": [
+      "app:tasks"
+    ]
   },
   {
     "id": "recipes",
     "name": "Recipes",
-    "url": "https://recipes.harbour.local:8443",
+    "url": "https://harbour.tail792ed9.ts.net:8443/recipes",
     "description": "Recipes that have been collected and created over the years.",
     "category": "Home",
-    "requiredScopes": ["app:recipes"]
+    "requiredScopes": [
+      "app:recipes"
+    ]
+  },
+  {
+    "id": "outline",
+    "name": "Outline",
+    "url": "https://harbour.tail792ed9.ts.net:8443/outline",
+    "description": "Engineering plan markups",
+    "category": "Design",
+    "requiredScopes": [
+      "app:outline"
+    ]
   },
   {
     "id": "warehouse",
     "name": "Warehouse",
-    "url": "https://warehouse.harbour.local:8443",
+    "url": "https://harbour.tail792ed9.ts.net:8443/warehouse",
     "description": "Shared photos, videos, documents, and music for your household.",
     "category": "Home",
-    "requiredScopes": ["app:warehouse"]
+    "requiredScopes": [
+      "app:warehouse"
+    ]
   }
 ]

@@ -30,11 +30,11 @@ describe('mapPlatformMetricsDto', () => {
     const snapshot = mapPlatformMetricsDto(dto, {
       services: [
         { id: 'notes', name: 'Notes', reachability: 'offline' },
-        { id: 'chat', name: 'Chat', reachability: 'online' },
+        { id: 'board', name: 'Board', reachability: 'online' },
       ],
     });
 
     expect(snapshot.services.find((s) => s.serviceId === 'notes')?.status).toBe('unhealthy');
-    expect(snapshot.services.find((s) => s.serviceId === 'chat')?.status).toBe('stopped');
+    expect(snapshot.services.find((s) => s.serviceId === 'board')?.status).toBe('stopped');
   });
 });
